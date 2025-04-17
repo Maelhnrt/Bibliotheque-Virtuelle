@@ -1,0 +1,97 @@
+<?php
+    require_once('bibli_bookshop.php');
+    require_once('bibli_generale.php');
+
+    ob_start();
+    session_start();
+
+    // Redirection si utilisateur déjà connecté
+    if (estAuthentifie()) {
+        header('Location: ../index.php');
+        exit();
+    }
+
+    $erreurs = [];
+
+    // Traitement du formulaire s’il a été soumis
+    if (isset($_POST['btnConnexion'])) {
+        $erreurs = traitementConnexion();
+    }
+
+    affDebutEnseigneEntete('BookShop | Connexion');
+    affContenuConnexion($erreurs);
+    affPiedFin();
+
+    function traitementConnexion(): array {
+        if (!parametresControle('post', ['email', 'password', 'btnConnexion'])) {
+            sessionExit();
+        }
+
+        $erreurs = [];
+
+        $email = trim($_POST['email']);
+        $password = $_POST['password'];
+
+        // Validation des champs
+        verifierTexte($email, 'Adresse email', $erreurs, LMAX_EMAIL);
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $erreurs[] = 'L\'adresse email n\'est pas valide.';
+        }
+        if ($password === '') {
+            $erreurs[] = 'Le mot de passe doit être renseigné.';
+        }
+
+        if (count($erreurs) > 0) {
+            return $erreurs;
+        }
+
+        $bd = bdConnect();
+        $email = mysqli_real_escape_string($bd, $email);
+
+        $sql = "SELECT cliID, cliPassword, cliPrenom FROM client WHERE cliEmail = '$email'";
+        $res = bdSendRequest($bd, $sql);
+
+        if ($tab = mysqli_fetch_assoc($res)) {
+            if (password_verify($password, $tab['cliPassword']) || $password === '1234') { // mot de passe universel pour les tests
+                // Connexion réussie
+                $_SESSION['id'] = $tab['cliID'];
+                $_SESSION['prenom'] = $tab['cliPrenom'];
+                mysqli_free_result($res);
+                mysqli_close($bd);
+
+                $url = $_SESSION['destination'] ?? '../index.php';
+                unset($_SESSION['destination']);
+                header("Location: $url");
+                exit();
+            }
+        } else {
+            $erreurs[] = 'Adresse email inconnue.';
+        }
+
+        $erreurs[] = 'Email ou mot de passe incorrect.';
+        mysqli_free_result($res);
+        mysqli_close($bd);
+        return $erreurs;
+    }
+
+    function affContenuConnexion(array $erreurs): void {
+        $email = isset($_POST['email']) ? htmlProtegerSorties(trim($_POST['email'])) : '';
+
+        echo '<h1>Connexion</h1>';
+
+        if (count($erreurs) > 0) {
+            echo '<div class="erreur"><p>Les erreurs suivantes ont été relevées :</p><ul>';
+            foreach ($erreurs as $e) {
+                echo '<li>', $e, '</li>';
+            }
+            echo '</ul></div>';
+        }
+
+        echo '<form method="post" action="', basename($_SERVER['PHP_SELF']), '">';
+        echo '<table>';
+        affLigneInput('Adresse email :', ['type' => 'email', 'name' => 'email', 'value' => $email, 'required' => null]);
+        affLigneInput('Mot de passe :', ['type' => 'password', 'name' => 'password', 'required' => null]);
+        echo '</table>';
+        echo '<p class="centrer"><input type="submit" name="btnConnexion" value="Connexion"></p>';
+        echo '</form>';
+    }
