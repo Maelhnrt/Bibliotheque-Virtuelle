@@ -87,11 +87,15 @@
             echo '</ul></div>';
         }
 
-        echo '<form method="post" action="', basename($_SERVER['PHP_SELF']), '">';
-        echo '<table>';
+        echo '<form method="post" action="', basename($_SERVER['PHP_SELF']), '">',
+             '<table>';
         affLigneInput('Adresse email :', ['type' => 'email', 'name' => 'email', 'value' => $email, 'required' => null]);
         affLigneInput('Mot de passe :', ['type' => 'password', 'name' => 'password', 'required' => null]);
-        echo '</table>';
-        echo '<p class="centrer"><input type="submit" name="btnConnexion" value="Connexion"></p>';
-        echo '</form>';
+        echo '</table>',
+            '<section>',
+            '<h2>Validation</h2>',
+            '<p><input type="submit" name="btnConnexion" value="Connexion"></p>',
+            '</section>',
+            '</form>';
+
     }
