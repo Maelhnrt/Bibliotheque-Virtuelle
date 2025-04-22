@@ -1,7 +1,7 @@
 <?php
 
 require_once './php/bibli_generale.php';
-require_once ('./php/bibli_bookshop.php');
+require_once './php/bibli_bookshop.php';
 
 // bufferisation des sorties
 ob_start();
@@ -9,10 +9,80 @@ ob_start();
 // démarrage ou reprise de la session
 session_start();
 
+$bd = bdConnect();
+
+// Récupérer les 4 derniers livres ajoutés
+$reqNouveautes = "SELECT liID, liTitre, liPrix, liResume, edNom, edWeb
+                  FROM livre
+                  JOIN editeur ON livre.liIDEditeur = editeur.edID
+                  ORDER BY liAnnee DESC LIMIT 4";
+$resNouveautes = mysqli_query($bd, $reqNouveautes);
+
+// Récupérer les 4 livres les plus vendus
+$reqBestSellers = "SELECT liID, liTitre, liPrix, liResume, edNom, edWeb
+                   FROM livre
+                   JOIN editeur ON livre.liIDEditeur = editeur.edID
+                   JOIN compo_commande ON livre.liID = compo_commande.ccIDLivre
+                   GROUP BY liID
+                   ORDER BY SUM(ccQuantite) DESC LIMIT 4";
+$resBestSellers = mysqli_query($bd, $reqBestSellers);
+
+// Traitement des résultats des requêtes
+$derniersAjouts = [];
+while ($livre = mysqli_fetch_assoc($resNouveautes)) {
+    // Récupérer les auteurs de chaque livre
+    $reqAuteurs = "SELECT auteur.auPrenom, auteur.auNom
+                   FROM auteur
+                   JOIN aut_livre ON auteur.auID = aut_livre.al_IDAuteur
+                   WHERE aut_livre.al_IDLivre = ?";
+    $stmt = mysqli_prepare($bd, $reqAuteurs);
+    mysqli_stmt_bind_param($stmt, "i", $livre['liID']);
+    mysqli_stmt_execute($stmt);
+    $resultAuteurs = mysqli_stmt_get_result($stmt);
+
+    $auteursArray = [];
+    while ($auteur = mysqli_fetch_assoc($resultAuteurs)) {
+        $auteursArray[] = ['prenom' => $auteur['auPrenom'], 'nom' => $auteur['auNom']];
+    }
+
+    $derniersAjouts[] = [
+        'id' => $livre['liID'],
+        'auteurs' => $auteursArray,
+        'titre' => $livre['liTitre']
+    ];
+}
+
+$meilleuresVentes = [];
+while ($livre = mysqli_fetch_assoc($resBestSellers)) {
+    // Récupérer les auteurs de chaque livre
+    $reqAuteurs = "SELECT auteur.auPrenom, auteur.auNom
+                   FROM auteur
+                   JOIN aut_livre ON auteur.auID = aut_livre.al_IDAuteur
+                   WHERE aut_livre.al_IDLivre = ?";
+    $stmt = mysqli_prepare($bd, $reqAuteurs);
+    mysqli_stmt_bind_param($stmt, "i", $livre['liID']);
+    mysqli_stmt_execute($stmt);
+    $resultAuteurs = mysqli_stmt_get_result($stmt);
+
+    $auteursArray = [];
+    while ($auteur = mysqli_fetch_assoc($resultAuteurs)) {
+        $auteursArray[] = ['prenom' => $auteur['auPrenom'], 'nom' => $auteur['auNom']];
+    }
+
+    $meilleuresVentes[] = [
+        'id' => $livre['liID'],
+        'auteurs' => $auteursArray,
+        'titre' => $livre['liTitre']
+    ];
+}
+
+// Affichage de l'entête
 affDebutEnseigneEntete('BookShop | Bienvenue', '.');
 
-affContenuL();
+// Affichage du contenu
+affContenuL($derniersAjouts, $meilleuresVentes);
 
+// Affichage du pied de page
 affPiedFin();
 
 // ----------  Fonctions locales au script ----------- //
@@ -20,55 +90,24 @@ affPiedFin();
 /**
  *  Affichage du contenu de la page
  *
+ * @param  array   $derniersAjouts    tableau avec les livres récents
+ * @param  array   $meilleuresVentes  tableau avec les livres les plus vendus
+ *
  * @return void
  */
-function affContenuL() : void {
+function affContenuL(array $derniersAjouts, array $meilleuresVentes) : void {
     echo
         '<h1>Bienvenue sur BookShop !</h1>',
         '<p>Passez la souris sur le logo et laissez-vous guider pour découvrir les dernières exclusivités de notre site. </p>',
         '<p>Nouveau venu sur BookShop ? Consultez notre <a href="./php/presentation.php">page de présentation</a> !</p>';
 
-
-    $derniersAjouts = array(
-        array(  'id'      => 42,
-                'auteurs' => array( array('prenom' => 'George', 'nom' => 'Orwell')),
-                'titre'   => '1984'),
-        array(  'id'      => 41,
-                'auteurs' => array( array('prenom' => 'Robert', 'nom' => 'Kirkman'),
-                                    array('prenom' => 'Charlie', 'nom' => 'Adlard')),
-                'titre'   => 'The Walking Dead - T16 Un vaste monde'),
-        array(  'id'      => 40,
-                'auteurs' => array( array('prenom' => 'Ray', 'nom' => 'Bradbury')),
-                'titre'   => 'L\'homme illustré'),
-        array(  'id'      => 39,
-                'auteurs' => array( array('prenom' => 'Alan', 'nom' => 'Moore'),
-                                    array('prenom' => 'David', 'nom' => 'Lloyd')),
-                'titre'   => 'V pour Vendetta'),
-              );
-
+    // Affichage des derniers ajouts
     $p = 'Voici les 4 derniers articles ajoutés dans notre boutique en ligne :';
     affSectionLivresL('Dernières nouveautés', $p, $derniersAjouts);
 
-
-    $meilleuresVentes = array(
-        array(  'id'      => 20,
-                'auteurs' => array( array('prenom' => 'Alan', 'nom' => 'Moore'),
-                                    array('prenom' => 'Dave', 'nom' => 'Gibbons')),
-                'titre'   => 'Watchmen'),
-        array(  'id'      => 39,
-                'auteurs' => array( array('prenom' => 'Alan', 'nom' => 'Moore'),
-                                    array('prenom' => 'David', 'nom' => 'Lloyd')),
-                'titre'   => 'V pour Vendetta'),
-        array(  'id'      => 27,
-                'auteurs' => array( array('prenom' => 'Robert', 'nom' => 'Kirkman'),
-                                    array('prenom' => 'Jay', 'nom' => 'Bonansinga')),
-                'titre'   => 'The Walking Dead - La route de Woodbury'),
-        array(  'id'      => 34,
-                'auteurs' => array( array('prenom' => 'Aldous', 'nom' => 'Huxley')),
-                'titre'   => 'Le meilleur des mondes'),
-
-              );
-    affSectionLivresL('Top des ventes', 'Voici les 4 articles les plus vendus :', $meilleuresVentes);
+    // Affichage des meilleures ventes
+    $p = 'Voici les 4 articles les plus vendus :';
+    affSectionLivresL('Top des ventes', $p, $meilleuresVentes);
 }
 
 /**
@@ -89,7 +128,6 @@ function affSectionLivresL(string $h2, string $p, array $livres): void {
     foreach ($livres as $livre) {
         echo
             '<figure>',
-                // TODO : à modifier pour le projet
                 '<a class="addToCart" href="#" title="Ajouter au panier"></a>',
                 '<a class="addToWishlist" href="#" title="Ajouter à la liste de cadeaux"></a>',
                 '<a href="php/details.php?article=', $livre['id'], '" title="Voir détails"><img src="./images/livres/',
@@ -108,8 +146,10 @@ function affSectionLivresL(string $h2, string $p, array $livres): void {
         echo        '<br>',
                     '<strong>', $livre['titre'], '</strong>',
                 '</figcaption>',
-            '</figure> '; // ajout de l'espace pour obtenir un rendu identique à celui du fichier index_TP3.html
+            '</figure>';
     }
     echo
         '</section>';
 }
+
+?>
