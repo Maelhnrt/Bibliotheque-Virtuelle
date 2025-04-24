@@ -367,6 +367,7 @@ figure:hover .addToCart, figure:hover .addToWishlist, article:hover .addToCart, 
     width: 40px;
     height: 25px;
     background: url(../images/btnAddToCart.png) no-repeat;
+   
 }
 .addToWishlist {
     position: absolute;
