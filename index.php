@@ -128,11 +128,18 @@ function affSectionLivresL(string $h2, string $p, array $livres): void {
     foreach ($livres as $livre) {
         echo
             '<figure>',
-                '<a class="addToCart" href="#" title="Ajouter au panier"></a>',
-                '<a class="addToWishlist" href="#" title="Ajouter à la liste de cadeaux"></a>',
-                '<a href="php/details.php?article=', $livre['id'], '" title="Voir détails"><img src="./images/livres/',
-                $livre['id'], '_mini.jpg" alt="', $livre['titre'],'"></a>',
-                '<figcaption>';
+            // Formulaire POST pour ajouter au panier
+            '<form method="post" action="php/ajout_panier.php" style="display:inline">',
+                '<input type="hidden" name="idLivre" value="', $livre['id'], '">',
+                '<button type="submit" class="addToCart" title="Ajouter au panier"></button>',
+            '</form>',
+            // Icône liste de cadeaux inchangée
+            '<a class="addToWishlist" href="#" title="Ajouter à la liste de cadeaux"></a>',
+            // Lien vers détails et image
+            '<a href="php/details.php?article=', $livre['id'], '" title="Voir détails">',
+                '<img src="./images/livres/', $livre['id'], '_mini.jpg" alt="', $livre['titre'], '">',
+            '</a>',
+            '<figcaption>';
         $auteurs = $livre['auteurs'];
         $i = 0;
         foreach ($livre['auteurs'] as $auteur) {
