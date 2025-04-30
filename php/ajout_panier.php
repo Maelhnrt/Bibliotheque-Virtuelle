@@ -17,6 +17,5 @@ if ($idLivre > 0) {
     }
 }
 
-// Rediriger vers la page d'origine ou le panier
-header('Location: panier.php');
+header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? '../index.php'));
 exit;
