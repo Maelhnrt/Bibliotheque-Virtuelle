@@ -9,6 +9,20 @@ ob_start();
 // démarrage ou reprise de la session
 session_start();
 $bd = bdConnect();
+$prenomNom = '';
+
+
+if (isset($_SESSION['cliID'])) {
+    $id = (int)$_SESSION['cliID'];
+    $req = "SELECT cliPrenom, cliNom FROM client WHERE cliID = $id";
+    $res = mysqli_query($bd, $req);
+    if ($res && mysqli_num_rows($res) === 1) {
+        $user = mysqli_fetch_assoc($res);
+        $prenomNom = $user['cliPrenom'] . ' ' . $user['cliNom'];
+    }
+}
+
+
 
 $prenomNom = '';
 
