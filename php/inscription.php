@@ -271,6 +271,6 @@ function traitementInscriptionL(): array {
     // fermeture de la connexion à la base de données
     mysqli_close($bd);
 
-    header('Location: protegee.php');
+    header('Location: ../index.php');
     exit(); //===> Fin du script
 }
