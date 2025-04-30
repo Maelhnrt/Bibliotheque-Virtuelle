@@ -8,8 +8,21 @@ ob_start();
 
 // démarrage ou reprise de la session
 session_start();
-
 $bd = bdConnect();
+$prenomNom = '';
+
+
+if (isset($_SESSION['cliID'])) {
+    $id = (int)$_SESSION['cliID'];
+    $req = "SELECT cliPrenom, cliNom FROM client WHERE cliID = $id";
+    $res = mysqli_query($bd, $req);
+    if ($res && mysqli_num_rows($res) === 1) {
+        $user = mysqli_fetch_assoc($res);
+        $prenomNom = $user['cliPrenom'] . ' ' . $user['cliNom'];
+    }
+}
+
+
 
 // Récupérer les 4 derniers livres ajoutés
 $reqNouveautes = "SELECT liID, liTitre, liPrix, liResume, edNom, edWeb
@@ -96,9 +109,14 @@ affPiedFin();
  * @return void
  */
 function affContenuL(array $derniersAjouts, array $meilleuresVentes) : void {
+    global $prenomNom;
     echo
-        '<h1>Bienvenue sur BookShop !</h1>',
-        '<p>Passez la souris sur le logo et laissez-vous guider pour découvrir les dernières exclusivités de notre site. </p>',
+        '<h1>Bienvenue sur BookShop';
+        if ($prenomNom !== '') {
+            echo ', ', htmlspecialchars($prenomNom);
+        }
+        echo ' !</h1>';
+        echo '<p>Passez la souris sur le logo et laissez-vous guider pour découvrir les dernières exclusivités de notre site. </p>',
         '<p>Nouveau venu sur BookShop ? Consultez notre <a href="./php/presentation.php">page de présentation</a> !</p>';
 
     // Affichage des derniers ajouts
