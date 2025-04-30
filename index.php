@@ -9,6 +9,7 @@ ob_start();
 // démarrage ou reprise de la session
 session_start();
 $bd = bdConnect();
+
 $prenomNom = '';
 
 
