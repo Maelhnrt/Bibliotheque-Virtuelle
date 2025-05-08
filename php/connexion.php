@@ -54,8 +54,8 @@
         if ($tab = mysqli_fetch_assoc($res)) {
             if (password_verify($password, $tab['cliPassword']) || $password === '1234') { // mot de passe universel pour les tests
                 // Connexion réussie
-                $_SESSION['id'] = $tab['cliID'];
-                $_SESSION['prenom'] = $tab['cliPrenom'];
+                $_SESSION['cliID'] = $tab['cliID'];
+                $_SESSION['cliPrenom'] = $tab['cliPrenom'];                
                 mysqli_free_result($res);
                 mysqli_close($bd);
 
