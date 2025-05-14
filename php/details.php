@@ -36,7 +36,7 @@ $reqAuteurs = "SELECT auPrenom, auNom
 $resAuteurs = mysqli_query($bd, $reqAuteurs);
 $auteurs = [];
 while ($a = mysqli_fetch_assoc($resAuteurs)) {
-    $auteurs[] = htmlProtegerSorties($a);
+    $auteurs[] = $a;
 }
 
 affDebutEnseigneEntete($livre['liTitre'], '..');
@@ -52,11 +52,13 @@ for ($i = 0; $i < count($auteurs); $i++) {
     if ($i > 0) {
         echo ', ';
     }
-    echo $auteurs[$i]['auPrenom'], ' ', $auteurs[$i]['auNom'];
+    echo '<a href="recherche.php?type=auteur&amp;quoi=', urlencode($auteurs[$i]['auNom']), '" title="Rechercher l\'auteur">',
+     htmlspecialchars(mb_substr($auteurs[$i]['auPrenom'], 0, 1, 'UTF-8')), '. ', htmlspecialchars($auteurs[$i]['auNom']),
+     '</a>';
 }
 
 echo    '</p>',
-        '<p><strong>Éditeur :</strong> <a href="', $livre['edWeb'], '" class="lienExterne" target="_blank">', $livre['edNom'], '</a></p>',
+        '<p><strong>Éditeur :</strong>  <a class="lienExterne" href="http://', $livre['edWeb'], '" target="_blank">', $livre['edNom'],  '</a></p>',
         '<p><strong>Prix :</strong> ', number_format($livre['liPrix'], 2, ',', ' '), ' €</p>',
         '<p><strong>Langue :</strong> ', $livre['liLangue'], '</p>',
         '<p><strong>Pages :</strong> ', $livre['liNbPages'], '</p>',
