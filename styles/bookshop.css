@@ -496,6 +496,18 @@ form section:last-of-type p:last-of-type input:hover, form input[type=submit]:ho
     margin: 10px auto;
 }
 
+.success {
+    color: green;
+    background-color: #e6ffe6;
+    border: solid 2px green;
+    padding: 5px;
+    margin: 10px auto;
+    width: 80%;
+    border-radius: 5px;
+    text-align: center;
+}
+
+
 form .center {
     text-align: center;
 }
