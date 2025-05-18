@@ -21,8 +21,7 @@ session_start();
 
 // si l'utilisateur est déjà authentifié
 if (estAuthentifie()){
-    header ('Location: ../index.php');
-    exit();
+    rediriger('../index.php');
 }
 
 // si formulaire soumis, traitement de la demande d'inscription
@@ -271,6 +270,6 @@ function traitementInscriptionL(): array {
     // fermeture de la connexion à la base de données
     mysqli_close($bd);
 
-    header('Location: ../index.php');
-    exit(); //===> Fin du script
+    rediriger('../index.php');
+
 }

@@ -303,3 +303,15 @@ function affLigneInput(string $libelle, array $attributs = array(), string $pref
     }
     echo '></td></tr>';
 }
+
+/**
+ * Redirige vers l'URL spécifiée et termine le script.
+ *
+ * @param string $url URL de redirection (par défaut : '../index.php')
+ * 
+ * @return  void
+ */
+function rediriger(string $url = '../index.php'): void {
+    header("Location: $url");
+    exit();
+}

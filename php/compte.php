@@ -7,9 +7,9 @@ session_start();
 
 // Vérification authentification
 if (!estAuthentifie()) {
-    header('Location: ../index.php');
-    exit();
+    rediriger('../index.php');
 }
+
 
 $bd = bdConnect();
 $erreursPerso = null;
@@ -45,11 +45,15 @@ affPiedFin();
 mysqli_close($bd);
 ob_end_flush();
 
-/*********************************************************
- * Définition des fonctions locales
- *********************************************************/
 
-// Récupération des données du client depuis la base
+/**
+ * Récupère les informations personnelles et de livraison d’un client à partir de son ID.
+ *
+ * @param mysqli $bd       Connexion à la base de données.
+ * @param int    $idClient Identifiant du client à récupérer.
+ *
+ * @return array Tableau associatif contenant les données du client.
+ */
 function obtenirDonneesClient(mysqli $bd, int $idClient): array {
     $sql = "SELECT cliNom, cliPrenom, cliTelephone, cliEmail, cliAdresse, cliCP, cliVille, cliPays
             FROM client
@@ -59,7 +63,19 @@ function obtenirDonneesClient(mysqli $bd, int $idClient): array {
     mysqli_free_result($res);
     return $donnees;
 }
-// Affichage du contenu de la page
+
+/**
+ * Affiche le contenu principal de la page Mon Compte, incluant
+ * les formulaires et messages d’erreur ou de succès.
+ *
+ * @param array       $donnees          Données actuelles du client.
+ * @param array|null  $errsPerso        Tableau des erreurs du formulaire perso, ou null.
+ * @param array|null  $errsLivraison    Tableau des erreurs du formulaire livraison, ou null.
+ * @param bool        $succesPerso      Indique si la mise à jour des infos perso a réussi.
+ * @param bool        $succesLivraison  Indique si la mise à jour des infos livraison a réussi.
+ *
+ * @return void
+ */
 function affContenuL(array $donnees, ?array $errsPerso, ?array $errsLivraison, bool $succesPerso, bool $succesLivraison): void {
     echo '<h1>Mon compte</h1>';
 
@@ -126,7 +142,18 @@ function affContenuL(array $donnees, ?array $errsPerso, ?array $errsLivraison, b
         '</form>';
 }
 
-// Traitement informations personnelles
+
+/**
+ * Traite le formulaire de modification des informations personnelles.
+ *
+ * Vérifie les données envoyées, applique les validations,
+ * et met à jour la base si tout est correct.
+ *
+ * @param mysqli $bd       Connexion à la base de données.
+ * @param array  $donnees  Référence vers les données du client à mettre à jour.
+ *
+ * @return array Tableau des erreurs détectées (vide si aucune erreur).
+ */
 function traitementInfosPersoL(mysqli $bd, array &$donnees): array {
     if (!parametresControle('post', ['nom', 'prenom', 'telephone', 'email', 'btnPerso'], ['pass1', 'pass2'])) {
         sessionExit();
@@ -187,7 +214,18 @@ function traitementInfosPersoL(mysqli $bd, array &$donnees): array {
     return $erreurs;
 }
 
-// Traitement informations de livraison
+
+/**
+ * Traite le formulaire de modification des informations de livraison.
+ *
+ * Vérifie les données envoyées, applique les validations,
+ * et met à jour la base si tout est correct.
+ *
+ * @param mysqli $bd       Connexion à la base de données.
+ * @param array  $donnees  Référence vers les données du client à mettre à jour.
+ *
+ * @return array Tableau des erreurs détectées (vide si aucune erreur).
+ */
 function traitementInfosLivraisonL(mysqli $bd, array &$donnees): array {
     if (!parametresControle('post', ['adresse', 'cp', 'ville', 'pays', 'btnLivraison'])) {
         sessionExit();

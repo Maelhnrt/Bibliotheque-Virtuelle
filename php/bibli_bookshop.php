@@ -144,3 +144,32 @@ function sessionExit(string $page = '../index.php'): void {
     header("Location: $page");
     exit();
 }
+
+function getLivreAvecEditeur(mysqli $bd, int $idLivre): ?array {
+    $sql = "SELECT l.*, e.edNom, e.edWeb
+            FROM livre l
+            JOIN editeur e ON l.liIDEditeur = e.edID
+            WHERE l.liID = $idLivre";
+    $res = mysqli_query($bd, $sql);
+    if ($res && mysqli_num_rows($res) === 1) {
+        return htmlProtegerSorties(mysqli_fetch_assoc($res));
+    }
+    return null;
+}
+
+function getAuteursLivre(mysqli $bd, int $idLivre): array {
+    $sql = "SELECT auPrenom, auNom
+            FROM auteur
+            JOIN aut_livre ON auteur.auID = aut_livre.al_IDAuteur
+            WHERE aut_livre.al_IDLivre = ?";
+    $stmt = mysqli_prepare($bd, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $idLivre);
+    mysqli_stmt_execute($stmt);
+    $res = mysqli_stmt_get_result($stmt);
+
+    $auteurs = [];
+    while ($a = mysqli_fetch_assoc($res)) {
+        $auteurs[] = $a;
+    }
+    return $auteurs;
+}

@@ -7,8 +7,7 @@
 
     // Redirection si utilisateur déjà connecté
     if (estAuthentifie()) {
-        header('Location: ../index.php');
-        exit();
+        rediriger('../index.php');
     }
 
     $erreurs = [];
@@ -22,7 +21,17 @@
     affContenuConnexion($erreurs);
     affPiedFin();
 
-    function traitementConnexion(): array {
+
+    /**
+ * Traite la tentative de connexion d’un utilisateur.
+ *
+ * Vérifie la validité des champs saisis, puis effectue l’authentification
+ * en comparant le mot de passe avec celui enregistré dans la base.
+ * Si la connexion est réussie, initialise la session et redirige.
+ *
+ * @return array Tableau contenant les messages d’erreurs éventuels.
+ */
+function traitementConnexion(): array {
         if (!parametresControle('post', ['email', 'password', 'btnConnexion'])) {
             sessionExit();
         }
@@ -61,8 +70,8 @@
 
                 $url = $_SESSION['destination'] ?? '../index.php';
                 unset($_SESSION['destination']);
-                header("Location: $url");
-                exit();
+                rediriger($url);
+
             }
         } else {
             $erreurs[] = 'Adresse email inconnue.';
@@ -72,9 +81,17 @@
         mysqli_free_result($res);
         mysqli_close($bd);
         return $erreurs;
-    }
+}
 
-    function affContenuConnexion(array $erreurs): void {
+
+    /**
+ * Affiche le formulaire de connexion et les éventuelles erreurs.
+ *
+ * @param array $erreurs Liste des erreurs à afficher à l’utilisateur.
+ *
+ * @return void
+ */
+function affContenuConnexion(array $erreurs): void {
         $email = isset($_POST['email']) ? htmlProtegerSorties(trim($_POST['email'])) : '';
 
         echo '<h1>Connexion</h1>';
@@ -98,4 +115,4 @@
             '</section>',
             '</form>';
 
-    }
+}

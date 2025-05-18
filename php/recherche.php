@@ -34,8 +34,18 @@ affContenuL($recherche, $errs);
 affPiedFin();
 ob_end_flush();
 
-// ----------------- Fonctions locales ------------------
 
+/**
+ * Affiche le formulaire de recherche et les résultats, s’il y en a.
+ *
+ * Affiche également les erreurs éventuelles, les résultats paginés,
+ * et les liens de navigation. Recherche possible par auteur ou titre.
+ *
+ * @param array $recherche Tableau contenant les critères de recherche ('type' et 'quoi').
+ * @param array $erreurs   Tableau des erreurs à afficher à l'utilisateur.
+ *
+ * @return void
+ */
 function affContenuL(array $recherche, array $erreurs) : void {
     echo '<h3>Recherche par une partie du nom d\'un auteur ou du titre</h3>'; 
     echo '<form action="', basename($_SERVER['PHP_SELF']), '" method="get">',
@@ -112,6 +122,18 @@ function affContenuL(array $recherche, array $erreurs) : void {
     }
 }
 
+
+/**
+ * Affiche un livre dans les résultats de recherche.
+ *
+ * Affiche le titre, les auteurs avec lien, l’image, le prix, 
+ * les infos techniques, et les boutons action (panier, wishlist).
+ *
+ * @param array $livre Tableau associatif contenant les informations d’un livre,
+ *                     avec une chaîne d’auteurs à parser via GROUP_CONCAT().
+ *
+ * @return void
+ */
 function affLivreL(array $livre) : void {
     $auteurs = explode('@', $livre['auteurs']);
     unset($livre['auteurs']);

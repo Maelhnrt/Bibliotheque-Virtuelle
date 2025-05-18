@@ -1,4 +1,5 @@
 <?php
+require_once 'bibli_generale.php';
 session_start();
 
 // Initialisation du panier s'il n'existe pas
@@ -16,6 +17,4 @@ if ($idLivre > 0) {
         $_SESSION['panier'][$idLivre] = 1;
     }
 }
-
-header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? '../index.php'));
-exit;
+rediriger($_SERVER['HTTP_REFERER'] ?? '../index.php');
