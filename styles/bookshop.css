@@ -530,6 +530,16 @@ footer {
     padding-top: 10px;
     text-align: center;
     font-size: 10px;
+}   
+
+
+/**********************************************************
+                        Ligne orange
+**********************************************************/
+hr{
+    border: none;
+    border-bottom: 2px solid #FF9B37;
+    margin: 1em 0;
 }
 
 
