@@ -52,8 +52,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // ===== AFFICHAGE PANIER =====
-echo '<section>';
-echo '<h1>Votre panier</h1>';
+echo '<section>',
+     '<h1>Votre panier</h1>',
+     '<h2></h2>',
+     '<h3><a href= "historique.php">Historiques de vos commandes</a></h3>',
+    '<h2></h2>';
 
 if (empty($_SESSION['panier'])) {
     echo '<p>Votre panier est vide.</p>';
@@ -74,26 +77,26 @@ if (empty($_SESSION['panier'])) {
         $ligneTotal = $qte * $livre['liPrix'];
         $total += $ligneTotal;
 
-        echo '<article class="arRecherche">';
-        echo '<img src="../images/livres/' . $id . '_mini.jpg" alt="' . $titre . '">';
-        echo '<h3>' . $titre . '</h3>';
-        echo '<p>Prix unitaire : <strong>' . $prix . ' €</strong></p>';
-        echo '<p>Quantité : <input type="number" name="quantites[' . $id . ']" value="' . $qte . '" min="1" style="width: 60px;"></p>';
-        echo '<p>Total ligne : <strong>' . number_format($ligneTotal, 2) . ' €</strong></p>';
-        echo '<p><label><input type="checkbox" name="supprimer[]" value="' . $id . '"> Supprimer cet article</label></p>';
-        echo '</article>';
+        echo '<article class="arRecherche">',
+            '<img src="../images/livres/' . $id . '_mini.jpg" alt="' . $titre . '">',
+            '<h3>' . $titre . '</h3>',
+            '<p>Prix unitaire : <strong>' . $prix . ' €</strong></p>',
+            '<p>Quantité : <input type="number" name="quantites[' . $id . ']" value="' . $qte . '" min="1" style="width: 60px;"></p>',
+            '<p>Total : <strong>' . number_format($ligneTotal, 2) . ' €</strong></p>',
+            '<p><label><input type="checkbox" name="supprimer[]" value="' . $id . '"> Supprimer cet article</label></p>',
+            '</article>';
     }
 
-    echo '<div style="text-align:center; font-weight: bold; margin-top:20px;">';
-    echo 'Total du panier : ' . number_format($total, 2) . ' €';
-    echo '</div><br>';
+    echo '<div style="text-align:center; font-weight: bold; margin-top:20px;">',
+         'Total du panier : ' . number_format($total, 2) . ' €',
+         '</div><br>',
 
-    echo '<div style="text-align:center;">';
-    echo '<input type="submit" value="Mettre à jour le panier" style="margin:10px;">';
-    echo '<button type="submit" name="commander" style="margin:10px;">Valider la commande</button>';
-    echo '</div>';
+         '<div style="text-align:center;">',
+         '<input type="submit" value="Mettre à jour le panier" style="margin:10px;">',
+         '<button type="submit" name="commander" style="margin:10px;">Valider la commande</button>',
+         '</div>',
 
-    echo '</form>';
+         '</form>';
 }
 
 echo '</section>';
