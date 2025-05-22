@@ -141,7 +141,7 @@ function affLivreL(array $livre) : void {
     $livre = htmlProtegerSorties($livre);
 
     echo '<article class="arRecherche">';
-    affFormPanier($livre['liID'], '');
+    affAjoutPanier($livre['liID'], '');
     echo '<a class="addToWishlist" href="#" title="Ajouter à la liste de cadeaux"></a>',
         '<a href="details.php?article=', $livre['liID'], '" title="Voir détails"><img src="../images/livres/', $livre['liID'], '_mini.jpg" alt="',
         $livre['liTitre'],'"></a>',

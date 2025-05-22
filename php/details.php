@@ -65,7 +65,7 @@ function afficherContenuLivre(array $livre, array $auteurs): void {
             '<p><strong>ISBN13 :</strong> ', $livre['liISBN13'], '</p>',
             '<p><strong>Année :</strong> ', $livre['liAnnee'], '</p>';
 
-    affFormPanier($livre['liID'], '', true);
+    affAjoutPanier($livre['liID'], '', true);
 
     echo    '</section>';
 }
