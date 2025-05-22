@@ -46,6 +46,7 @@ function afficherContenuLivre(array $livre, array $auteurs): void {
     echo
         '<h1>', $livre['liTitre'], '</h1>',
         '<section style="margin: 20px;">',
+        '<h2>Détails du livre</h2>',
             '<img src="../images/livres/', $livre['liID'], '.jpg" alt="', $livre['liTitre'], '" style="float:left; margin-right:20px; height:200px;">',
             '<p><strong>Résumé :</strong><br>', nl2br($livre['liResume']), '</p>',
             '<p><strong>Auteur(s) :</strong> ';

@@ -78,7 +78,7 @@ function obtenirDonneesClient(mysqli $bd, int $idClient): array {
  */
 function affContenuL(array $donnees, ?array $errsPerso, ?array $errsLivraison, bool $succesPerso, bool $succesLivraison): void {
     echo '<h1>Mon compte</h1>',
-    '<h2></h2>',
+    '<hr>',
      '<h3><a href= "historique.php">Historiques de vos commandes</a></h3>';
      
     // Message de succès informations personnelles

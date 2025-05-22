@@ -23,7 +23,7 @@ $reqCommandes = "SELECT coID, coDate FROM commande
 $resCommandes = mysqli_query($bd, $reqCommandes);
 
 echo '<section><h1>Historique de vos commandes</h1>',
-    '<h2></h2>';
+    '<hr>';
 
 
 if (mysqli_num_rows($resCommandes) === 0) {

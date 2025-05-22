@@ -54,9 +54,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // ===== AFFICHAGE PANIER =====
 echo '<section>',
      '<h1>Votre panier</h1>',
-     '<h2></h2>',
+     '<hr>',
      '<h3><a href= "historique.php">Historiques de vos commandes</a></h3>',
-    '<h2></h2>';
+    '<hr>';
 
 if (empty($_SESSION['panier'])) {
     echo '<p>Votre panier est vide.</p>';
