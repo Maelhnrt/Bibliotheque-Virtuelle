@@ -45,9 +45,12 @@ affDebutEnseigneEntete('BookShop | Bienvenue', '.');
 affContenuL($derniersAjouts, $meilleuresVentes);
 affPiedFin();
 
-
 /**
- * Charge les livres depuis un résultat SQL en y associant leurs auteurs.
+ * Prépare les 4 derniers livres ou les 4 best-sellers avec leurs auteurs.
+ *
+ * Cette fonction prend un résultat SQL contenant des livres (avec liID et liTitre),
+ * et pour chacun ajoute les auteurs associés.
+ * Elle est utilisée uniquement pour les sections "Dernières nouveautés" et "Top des ventes" de l'accueil.
  *
  * @param mysqli         $bd   Connexion active à la base de données.
  * @param mysqli_result  $res  Résultat SQL contenant les livres à enrichir.
@@ -107,7 +110,7 @@ function affSectionLivresL(string $h2, string $p, array $livres): void {
     echo '<section><h2>', $h2, '</h2><p>', $p, '</p>';
     foreach ($livres as $livre) {
         echo '<figure>';
-        affFormPanier($livre['id'], 'php/'); 
+        affAjoutPanier($livre['id'], 'php/'); 
         echo '<a class="addToWishlist" href="#" title="Ajouter à la liste de cadeaux"></a>',
             '<a href="php/details.php?article=', $livre['id'], '" title="Voir détails">',
            '<img src="./images/livres/', $livre['id'], '_mini.jpg" alt="', $livre['titre'], '">',
