@@ -145,6 +145,16 @@ function sessionExit(string $page = '../index.php'): void {
     exit();
 }
 
+
+/**
+ * Récupère les informations d'un livre ainsi que son éditeur.
+ *
+ * @param mysqli $bd       Connexion active à la base de données.
+ * @param int    $idLivre  Identifiant du livre à récupérer.
+ *
+ * @return array|null Tableau associatif contenant les infos du livre et de l'éditeur,
+ *                    ou null si le livre n'existe pas.
+ */
 function getLivreAvecEditeur(mysqli $bd, int $idLivre): ?array {
     $sql = "SELECT l.*, e.edNom, e.edWeb
             FROM livre l
@@ -157,6 +167,16 @@ function getLivreAvecEditeur(mysqli $bd, int $idLivre): ?array {
     return null;
 }
 
+
+/**
+ * Récupère les auteurs d'un livre donné.
+ *
+ * @param mysqli $bd       Connexion active à la base de données.
+ * @param int    $idLivre  Identifiant du livre.
+ *
+ * @return array Tableau des auteurs, chaque auteur étant un tableau associatif
+ *               avec les clés 'auPrenom' et 'auNom'.
+ */
 function getAuteursLivre(mysqli $bd, int $idLivre): array {
     $sql = "SELECT auPrenom, auNom
             FROM auteur
@@ -182,7 +202,7 @@ function getAuteursLivre(mysqli $bd, int $idLivre): array {
  *
  * @return void
  */
-function affFormPanier(int $idLivre, string $cheminRelatif = '', bool $toujoursVisible = false): void {
+function affAjoutPanier(int $idLivre, string $cheminRelatif = '', bool $toujoursVisible = false): void {
     $classe = 'addToCart' . ($toujoursVisible ? ' btnAlwaysVisible' : '');
     echo '<form method="post" action="', $cheminRelatif, 'ajout_panier.php" style="display:inline">',
             '<input type="hidden" name="idLivre" value="', $idLivre, '">',
@@ -190,20 +210,3 @@ function affFormPanier(int $idLivre, string $cheminRelatif = '', bool $toujoursV
          '</form>';
 }
 
-
-/**
- * Affiche un formulaire d'ajout au panier avec champ de quantité.
- *
- * @param int $idLivre  ID du livre à ajouter
- * @param string $cheminRelatif  Chemin relatif vers ajout_panier.php
- *
- * @return void
- */
-function affFormPanierComplet(int $idLivre, string $cheminRelatif = ''): void {
-    echo '<form action="', $cheminRelatif, 'ajout_panier.php" method="post" style="margin-top: 20px;">',
-            '<input type="hidden" name="idLivre" value="', $idLivre, '">',
-            '<label for="quantite">Quantité : </label>',
-            '<input type="number" name="quantite" id="quantite" min="1" value="1">',
-            '<input type="submit" value="Ajouter au panier" style="width:160px;">',
-         '</form>';
-}
