@@ -367,8 +367,18 @@ figure:hover .addToCart, figure:hover .addToWishlist, article:hover .addToCart, 
     width: 40px;
     height: 25px;
     background: url(../images/btnAddToCart.png) no-repeat;
+    border: none;            /* supprime la bordure par défaut */
+    cursor: pointer;         /* indique qu’on peut cliquer */
    
 }
+
+.addToCart.btnAlwaysVisible {
+    visibility: visible !important;;
+    position: static;
+    display: inline-block;
+    margin-top: 20px;
+}
+
 .addToWishlist {
     position: absolute;
     visibility: hidden;
