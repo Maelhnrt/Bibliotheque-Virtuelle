@@ -47,8 +47,8 @@ ob_end_flush();
  * @return void
  */
 function affContenuL(array $recherche, array $erreurs) : void {
-    echo '<h3>Recherche par une partie du nom d\'un auteur ou du titre</h3>'; 
-    echo '<form action="', basename($_SERVER['PHP_SELF']), '" method="get">',
+    echo '<h3>Recherche par une partie du nom d\'un auteur ou du titre</h3>',
+        '<form action="', basename($_SERVER['PHP_SELF']), '" method="get">',
             '<p class="center">Rechercher <input type="text" name="quoi" minlength="2" value="', htmlProtegerSorties($recherche['quoi']), '">',
             ' dans ', 
                 '<select name="type">', 
@@ -140,16 +140,12 @@ function affLivreL(array $livre) : void {
     $livre['edWeb'] = trim($livre['edWeb']);
     $livre = htmlProtegerSorties($livre);
 
-    echo '<article class="arRecherche">',
-         '<form method="post" action="ajout_panier.php" style="display:inline">',
-            '<input type="hidden" name="idLivre" value="', $livre['liID'], '">',
-             '<button type="submit" class="addToCart" title="Ajouter au panier"></button>',
-        '</form>',
-
-            '<a class="addToWishlist" href="#" title="Ajouter à la liste de cadeaux"></a>',
-            '<a href="details.php?article=', $livre['liID'], '" title="Voir détails"><img src="../images/livres/', $livre['liID'], '_mini.jpg" alt="',
-            $livre['liTitre'],'"></a>',
-            '<h5>', $livre['liTitre'], '</h5>Écrit par : ';
+    echo '<article class="arRecherche">';
+    affFormPanier($livre['liID'], '');
+    echo '<a class="addToWishlist" href="#" title="Ajouter à la liste de cadeaux"></a>',
+        '<a href="details.php?article=', $livre['liID'], '" title="Voir détails"><img src="../images/livres/', $livre['liID'], '_mini.jpg" alt="',
+        $livre['liTitre'],'"></a>',
+        '<h5>', $livre['liTitre'], '</h5>Écrit par : ';
 
     foreach ($auteurs as $i => $auteur) {
         list($prenom, $nom) = explode('|', $auteur);

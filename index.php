@@ -106,16 +106,13 @@ function affContenuL(array $derniersAjouts, array $meilleuresVentes): void {
 function affSectionLivresL(string $h2, string $p, array $livres): void {
     echo '<section><h2>', $h2, '</h2><p>', $p, '</p>';
     foreach ($livres as $livre) {
-        echo '<figure>',
-                '<form method="post" action="php/ajout_panier.php" style="display:inline">',
-                    '<input type="hidden" name="idLivre" value="', $livre['id'], '">',
-                    '<button type="submit" class="addToCart" title="Ajouter au panier"></button>',
-                '</form>',
-                '<a class="addToWishlist" href="#" title="Ajouter à la liste de cadeaux"></a>',
-                '<a href="php/details.php?article=', $livre['id'], '" title="Voir détails">',
-                    '<img src="./images/livres/', $livre['id'], '_mini.jpg" alt="', $livre['titre'], '">',
-                '</a>',
-                '<figcaption>';
+        echo '<figure>';
+        affFormPanier($livre['id'], 'php/'); 
+        echo '<a class="addToWishlist" href="#" title="Ajouter à la liste de cadeaux"></a>',
+            '<a href="php/details.php?article=', $livre['id'], '" title="Voir détails">',
+           '<img src="./images/livres/', $livre['id'], '_mini.jpg" alt="', $livre['titre'], '">',
+            '</a>',
+            '<figcaption>';
         foreach ($livre['auteurs'] as $i => $auteur) {
             if ($i > 0) echo ', ';
             echo '<a title="Rechercher l\'auteur" href="php/recherche.php?type=auteur&amp;quoi=', urlencode($auteur['nom']), '">',

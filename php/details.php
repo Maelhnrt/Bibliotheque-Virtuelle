@@ -63,13 +63,9 @@ function afficherContenuLivre(array $livre, array $auteurs): void {
             '<p><strong>Langue :</strong> ', $livre['liLangue'], '</p>',
             '<p><strong>Pages :</strong> ', $livre['liNbPages'], '</p>',
             '<p><strong>ISBN13 :</strong> ', $livre['liISBN13'], '</p>',
-            '<p><strong>Année :</strong> ', $livre['liAnnee'], '</p>',
+            '<p><strong>Année :</strong> ', $livre['liAnnee'], '</p>';
 
-            '<form action="ajout_panier.php" method="post" style="margin-top: 20px;">',
-                '<input type="hidden" name="idLivre" value="', $livre['liID'], '">',
-                '<label for="quantite">Quantité : </label>',
-                '<input type="number" name="quantite" id="quantite" min="1" value="1">',
-                '<input type="submit" value="Ajouter au panier" style="width:160px;">',
-            '</form>',
-        '</section>';
+    affFormPanier($livre['liID'], '', true);
+
+    echo    '</section>';
 }
