@@ -173,3 +173,37 @@ function getAuteursLivre(mysqli $bd, int $idLivre): array {
     }
     return $auteurs;
 }
+
+/**
+ * Génère le formulaire d'ajout au panier pour un livre donné.
+ *
+ * @param int $idLivre      ID du livre à ajouter au panier
+ * @param string $prefixe   Chemin relatif vers le fichier ajout_panier.php (ex: 'php/' ou '')
+ *
+ * @return void
+ */
+function affFormPanier(int $idLivre, string $cheminRelatif = '', bool $toujoursVisible = false): void {
+    $classe = 'addToCart' . ($toujoursVisible ? ' btnAlwaysVisible' : '');
+    echo '<form method="post" action="', $cheminRelatif, 'ajout_panier.php" style="display:inline">',
+            '<input type="hidden" name="idLivre" value="', $idLivre, '">',
+            '<button type="submit" class="', $classe ,'" title="Ajouter au panier"></button>',
+         '</form>';
+}
+
+
+/**
+ * Affiche un formulaire d'ajout au panier avec champ de quantité.
+ *
+ * @param int $idLivre  ID du livre à ajouter
+ * @param string $cheminRelatif  Chemin relatif vers ajout_panier.php
+ *
+ * @return void
+ */
+function affFormPanierComplet(int $idLivre, string $cheminRelatif = ''): void {
+    echo '<form action="', $cheminRelatif, 'ajout_panier.php" method="post" style="margin-top: 20px;">',
+            '<input type="hidden" name="idLivre" value="', $idLivre, '">',
+            '<label for="quantite">Quantité : </label>',
+            '<input type="number" name="quantite" id="quantite" min="1" value="1">',
+            '<input type="submit" value="Ajouter au panier" style="width:160px;">',
+         '</form>';
+}
